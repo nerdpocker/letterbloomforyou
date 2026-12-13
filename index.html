@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A Letter in Bloom</title>
-<meta name="claude:search" content="A password-locked digital letter. Enter a four-digit code, watch painted flowers sweep in from both sides and sway across the screen, then open an envelope to read the message. Bright cream and coral style with painted roses, peonies, lilies, daisies and frangipani.">
+<meta name="claude:search" content="A password-locked digital letter. Enter a six-digit code, watch painted flowers sweep in from both sides and sway across the screen, then open an envelope to read the message. Bright cream and coral style with painted roses, peonies, lilies, daisies and frangipani.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#2f3b35;--sage:#8a9c8b;--paper:#fbf9f4;--sky:#fff3e2}
@@ -51,11 +51,12 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .open b{opacity:0}
 #letter{z-index:3;background:#2f3b3566;backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.8s}
 #letter.show{opacity:1;visibility:visible}
-.sheet{position:relative;width:min(520px,100%);transform:translateY(40px);transition:1s cubic-bezier(.2,.9,.3,1.15)}
+#letter{justify-content:flex-start;overflow-y:auto;padding-top:calc(env(safe-area-inset-top,0px) + 24px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}
+.sheet{flex-shrink:0;margin:auto 0;position:relative;width:min(520px,100%);transform:translateY(40px);transition:1s cubic-bezier(.2,.9,.3,1.15)}
 .show .sheet{transform:none}
 article{background:var(--paper);border-radius:4px;padding:min(36px,4.5vh) 24px min(26px,3vh);box-shadow:0 30px 70px #1d261f40}
 article h2{font:italic 400 min(2rem,4.5vh) "Cormorant Garamond",serif;margin-bottom:min(14px,1.6vh)}
-article p{font:500 min(1.3rem,2.5vh)/1.35 "Cormorant Garamond",serif;margin-bottom:min(12px,1.4vh);opacity:0;filter:blur(6px);transition:1.2s}
+article p{font:500 1.2rem/1.4 "Cormorant Garamond",serif;margin-bottom:min(12px,1.4vh);opacity:0;filter:blur(6px);transition:1.2s}
 .show p{opacity:1;filter:none}
 article button{display:block;margin:10px auto 0;border:0;border-radius:99px;background:var(--ink);color:#fff;padding:10px 26px;font:400 1rem "Cormorant Garamond",serif;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.bloom{transform:none}}
@@ -63,12 +64,13 @@ article button{display:block;margin:10px auto 0;border:0;border-radius:99px;back
 </head>
 <body>
 <div id="garden"></div>
+<audio id="song" src="last-night.mp3" loop preload="none"></audio>
 
 <main id="lock" class="screen">
   <div class="panel">
     <h1>Enter the passcode</h1>
     <p id="hint" aria-live="polite"></p>
-    <div id="dots"><i></i><i></i><i></i><i></i></div>
+    <div id="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div id="pad"></div>
   </div>
 </main>
@@ -89,17 +91,15 @@ article button{display:block;margin:10px auto 0;border:0;border-radius:99px;back
 
 <script>
 /* ====== EDIT HERE ====== */
-const PASSWORD = "1234";               // 4 digits
-const HINT = "Hint: pw nya 1234"; // shown above the keypad
-const TITLE = "My dearest, (nama bf/gf dll)";
+const PASSWORD = "141224";             // 6 digits
+const HINT = "Hint: tanggal jadian kita"; // shown above the keypad
+const TITLE = "my dearest, bagas.";
 const MESSAGE = [
-  "I’ve been trying to find the right words for you, and every time I start, one page never feels like enough.",
-  "If I could give you every flower in the world, I still don’t think it would show how much you mean to me.",
-  "Thank you for being my calm on loud days, for listening to my silly stories, and for staying even when I’m not easy to understand.",
-  "You make ordinary things feel special: the late-night talks, the random jokes, the quiet moments when we say nothing at all.",
-  "I can’t promise that every day will be perfect, but I promise to keep trying, keep choosing you, and keep cheering you on.",
-  "I hope you bloom in every season, and I hope I get to be there to see it.",
-  "With all my love, @Gaanggers."
+  "hi sayangggg, happy anniversary 2nd onceee agaaaain! i hope you know that i love you more than you could ever imagineeee. aku sayang banget sama kamu, bangeeet. i love having you around, i love getting to know you more every day, and i love all the little things that make you who you areeeee, sayangku.",
+  "sayang, harapan aku untuk kitaaa kedepannya, semogaaa kita bisa terus tumbuh bareng terus, yaaa? masih banyaak hal yang mau aku lakuin sama kamu, sayaang. aku mau liat kamu mencapai banyak hal yang selama ini kamu impikan (salah satunyaa contohnya aku mau liat kamuuu jadi maba teknik tahun depan :p) aku mau jadi orang yang ikut merayakan keberhasilan-keberhasilan kamuuu, dan mau selalu ada buat ngingetin kamu kalau kamuuu sudaaaa melakukan yang terbaik. begitupun sebaliknya, aku masih butuh kamuu selalu ada di sisi akuu, sayangg. i want us to be each other’s biggest supporters, without ever having to lose ourselves along the waaaaaay.",
+  "sayang inget yaa, kamu selalu punya aku di siniiii. ada aku yang bakal selalu siaaap sediaa untuk kamuu dan akuu harap kamu juga tauu kalau aku selalu bangga punya kamuuuu, bangga sama diri kamu, sama semua hal yang udah kamu usahainnn, bahkan sama hal-hal kecil yang mungkin kamu lakuin untuk akuuu.",
+  "happy second anniversary, my dearest! staay with me yaa, iloveeyouu with all my heart sayangku, i really do love you, more than i probably saaaay. ♥️",
+  "with love, khalila."
 ];
 /* ======================= */
 
@@ -210,9 +210,9 @@ let code = "", unlocked = false;
 function press(k){
   if(unlocked) return;
   if(k==="⌫") code = code.slice(0,-1);
-  else if(code.length<4) code += k;
+  else if(code.length<PASSWORD.length) code += k;
   [...$("dots").children].forEach((d,i)=>d.classList.toggle("on", i<code.length));
-  if(code.length<4) return;
+  if(code.length<PASSWORD.length) return;
   if(code===PASSWORD) return unlock();
   $("dots").classList.add("shake");
   $("hint").textContent = "Not quite. Try again.";
@@ -221,6 +221,7 @@ function press(k){
 
 function unlock(){
   unlocked = true;
+  $("song").play().catch(()=>{});
   $("hint").textContent = "Opening…";
   plant();
   setTimeout(()=>{
@@ -243,16 +244,9 @@ addEventListener("keydown",e=>{
   if(e.key==="Backspace") press("⌫");
 });
 
-/* shrink a long letter to the screen instead of scrolling */
-function fit(){
-  const a = document.querySelector("article");
-  a.style.zoom = 1;
-  a.style.zoom = Math.min(1, (innerHeight-40)/a.offsetHeight);
-}
-addEventListener("resize",fit);
 $("env").onclick = ()=>{
   $("env").classList.add("open");
-  setTimeout(()=>{ fit(); $("letter").classList.add("show"); },1300);
+  setTimeout(()=>{ $("letter").scrollTop=0; $("letter").classList.add("show"); },1300);
 };
 $("close").onclick = ()=>{
   $("letter").classList.remove("show");
